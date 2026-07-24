@@ -10,7 +10,8 @@
       "about": "Sobre",
       "projects": "Projetos",
       "contact": "Contato",
-      "stack": "Stack"
+      "stack": "Stack",
+      "start": "Começo"
     }
   },
   "header": {
@@ -167,6 +168,17 @@
     },
     "tip": "Dica:",
     "tipText": "Normalmente respondo em até 24 horas. Para assuntos urgentes, fale comigo pelo LinkedIn."
+  },
+  "start": {
+    "back": "Voltar",
+    "title": "Programando há",
+    "since": "Desde {date}",
+    "totalLabel": "dias de código",
+    "units": {
+      "years": { "one": "ano", "other": "anos" },
+      "months": { "one": "mês", "other": "meses" },
+      "days": { "one": "dia", "other": "dias" }
+    }
   },
   "notFound": {
     "title": "Página não encontrada",

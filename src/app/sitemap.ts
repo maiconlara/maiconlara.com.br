@@ -15,6 +15,7 @@ const routes: RouteConfig[] = [
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about/stack", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/start", priority: 0.4, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

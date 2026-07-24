@@ -10,7 +10,8 @@
       "about": "About",
       "projects": "Projects",
       "contact": "Contact",
-      "stack": "Stack"
+      "stack": "Stack",
+      "start": "Start"
     }
   },
   "header": {
@@ -167,6 +168,17 @@
     },
     "tip": "Tip:",
     "tipText": "I usually respond within 24 hours. For urgent matters, reach out on LinkedIn."
+  },
+  "start": {
+    "back": "Back",
+    "title": "Coding for",
+    "since": "Since {date}",
+    "totalLabel": "days of code",
+    "units": {
+      "years": { "one": "year", "other": "years" },
+      "months": { "one": "month", "other": "months" },
+      "days": { "one": "day", "other": "days" }
+    }
   },
   "notFound": {
     "title": "Page not found",
