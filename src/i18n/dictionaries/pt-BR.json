@@ -54,13 +54,13 @@
   "home": {
     "activity": {
       "eyebrow": "Atividade",
-      "title": "O que o GitHub registra",
-      "lead": "Dados do meu GitHub, atualizados a cada hora."
+      "title": "Registro do GitHub",
+      "lead": ""
     },
     "career": {
       "eyebrow": "Trajetória",
       "title": "Carreira e projetos",
-      "lead": "Empresas por onde passei e projetos entregues para clientes.",
+      "lead": "Empresas e projetos entregues para clientes.",
       "careerTitle": "Carreira",
       "cta": "Ver trajetória completa"
     },
@@ -186,7 +186,7 @@
   "cta": {
     "eyebrow": "Contato",
     "title": "Tem um projeto em mente?",
-    "description": "Respondo em até 24 horas. Email é o caminho mais rápido.",
+    "description": "Respondo em até 24 horas.",
     "button": "Ver outros canais"
   },
   "footer": {

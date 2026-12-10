@@ -30,7 +30,7 @@ export function CtaBlock({ copy, locale }: CtaBlockProps) {
           </h2>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="h3 w-fit break-all underline decoration-fg/25 decoration-2 underline-offset-[0.2em] transition-ui hover:decoration-fg"
+            className="h3 w-fit break-all transition-ui hover:opacity-60"
           >
             {CONTACT_EMAIL}
           </a>

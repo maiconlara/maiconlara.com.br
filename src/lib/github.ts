@@ -38,7 +38,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Dockerfile: "#384d54",
 };
 
-const FALLBACK_COLOR = "#a78bfa"; // matches the violet primary
+const FALLBACK_COLOR = "#fdaccd";
 
 const colorFor = (language: string) =>
   LANGUAGE_COLORS[language] ?? FALLBACK_COLOR;

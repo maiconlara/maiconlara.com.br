@@ -108,13 +108,7 @@ export function Footer({ dict, locale }: FooterProps) {
           <p className="text-small text-fg-muted">
             © {year} Maicon Lara. {footer.rights}
           </p>
-          <Link
-            href={`/${locale}/start`}
-            className="eyebrow inline-flex w-fit items-center gap-2 text-fg-muted transition-ui hover:text-fg"
-          >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-            {footer.coding}
-          </Link>
+         
         </div>
       </div>
     </footer>

@@ -53,7 +53,7 @@ export function MobileNav({ items }: MobileNavProps) {
           <div className="flex h-16 items-center justify-between border-b border-line px-5">
             <SheetClose asChild>
               <Link href={`/${locale}`} aria-label={dict.header.logoLabel}>
-                <Logo />
+                <Logo hasMark={false} />
               </Link>
             </SheetClose>
             <SheetClose aria-label={dict.header.menu.close} className={roundButtonStyles}>
@@ -70,13 +70,10 @@ export function MobileNav({ items }: MobileNavProps) {
                       href={item.href}
                       aria-current={item.isActive ? "page" : undefined}
                       className={cn(
-                        "h3 flex items-center gap-3 py-2 transition-ui hover:opacity-60",
+                        "h3 block py-2 transition-ui hover:opacity-60",
                         item.isActive ? "text-fg" : "text-fg-muted",
                       )}
                     >
-                      {item.isActive ? (
-                        <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
-                      ) : null}
                       {item.label}
                     </Link>
                   </SheetClose>

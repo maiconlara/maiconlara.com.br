@@ -35,9 +35,7 @@ export function ContactChannels({ copy }: ContactChannelsProps) {
           </div>
           <div className="flex flex-col gap-2">
             <p className="text-fg-muted">{copy.emailNote}</p>
-            <p className="h3 break-all underline decoration-fg/25 decoration-2 underline-offset-[0.2em] transition-ui group-hover:decoration-fg">
-              {CONTACT_EMAIL}
-            </p>
+            <p className="h3 break-all">{CONTACT_EMAIL}</p>
           </div>
         </a>
       </Reveal>

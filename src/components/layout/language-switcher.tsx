@@ -75,8 +75,8 @@ export function LanguageSwitcher() {
               language: localeNames[loc],
             })}
             className={cn(
-              "cursor-pointer gap-3 rounded-[6px] px-2.5 py-2 text-small",
-              loc === currentLocale && "bg-chip text-chip-ink"
+              "cursor-pointer gap-3 rounded-[6px] px-2.5 py-2 text-small focus:bg-chip-hover focus:text-fg",
+              loc === currentLocale && "bg-chip text-chip-ink focus:text-chip-ink"
             )}
           >
             <FlagIcon

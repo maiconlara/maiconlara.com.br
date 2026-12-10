@@ -38,7 +38,7 @@ export function Header() {
           aria-label={dict.header.logoLabel}
           className="transition-ui hover:opacity-60"
         >
-          <Logo />
+          <Logo hasMark={false} />
         </Link>
 
         <nav aria-label={dict.footer.navHeading} className="hidden lg:block">
@@ -49,17 +49,10 @@ export function Header() {
                   href={item.href}
                   aria-current={item.isActive ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center gap-2 text-small font-medium transition-ui hover:opacity-60",
+                    "text-small font-medium transition-ui hover:opacity-60",
                     item.isActive ? "text-fg" : "text-fg-muted",
                   )}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "size-1.5 rounded-full bg-brand transition-ui",
-                      item.isActive ? "opacity-100" : "opacity-0",
-                    )}
-                  />
                   {item.label}
                 </Link>
               </li>
@@ -68,13 +61,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          <ThemeToggle />
           <span className="ml-1 hidden lg:inline-flex">
             <ButtonLink href={`${localePrefix}/contact`} size="sm" icon={false}>
               {dict.header.cta}
             </ButtonLink>
           </span>
+          <LanguageSwitcher />
+          <ThemeToggle />
           <span className="lg:hidden">
             <MobileNav items={mobileItems} />
           </span>

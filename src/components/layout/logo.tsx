@@ -33,10 +33,13 @@ export function BrandMark({
   );
 }
 
-export function Logo() {
+interface LogoProps {
+  hasMark?: boolean;
+}
+
+export function Logo({ hasMark = true }: LogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5 font-display text-regular font-semibold text-fg md:text-medium">
-      <BrandMark className="size-6" />
       Maicon Lara
     </span>
   );
