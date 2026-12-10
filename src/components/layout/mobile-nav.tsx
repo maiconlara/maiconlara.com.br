@@ -43,7 +43,7 @@ export function MobileNav({ items }: MobileNavProps) {
       </SheetTrigger>
 
       <SheetPortal>
-        <SheetOverlay className="bg-ink-950/60" />
+        <SheetOverlay className="bg-black/60" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           className="fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-page text-fg data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm sm:border-l sm:border-line"

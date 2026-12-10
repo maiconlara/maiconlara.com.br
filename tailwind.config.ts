@@ -44,14 +44,6 @@ export default {
           800: "#841f48",
           900: "#4f172e",
         },
-        ink: {
-          300: "#b3a9ae",
-          500: "#8a7f85",
-          700: "#342a30",
-          800: "#251d22",
-          900: "#1a1418",
-          950: "#120e11",
-        },
         page: themed("page"),
         subtle: themed("subtle"),
         fg: {

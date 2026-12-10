@@ -24,17 +24,17 @@
   }
 
   .dark {
-    --page: 26 20 24;
-    --subtle: 37 29 34;
-    --popover: 37 29 34;
+    --page: 17 17 17;
+    --subtle: 34 34 34;
+    --popover: 34 34 34;
     --fg: 255 255 255;
-    --fg-muted: 179 169 174;
+    --fg-muted: 170 170 170;
     --fg-inverse: 0 0 0;
-    --line: 52 42 48;
-    --line-strong: 138 127 133;
+    --line: 68 68 68;
+    --line-strong: 170 170 170;
     --link: 253 172 205;
-    --chip: 52 42 48;
-    --chip-hover: 61 50 57;
+    --chip: 51 51 51;
+    --chip-hover: 68 68 68;
     --chip-ink: 253 172 205;
     --chart: 253 172 205;
     --focus: 91 132 255;
@@ -184,17 +184,17 @@
   }
 
   .surface-dark {
-    --page: 37 29 34;
-    --subtle: 26 20 24;
-    --popover: 37 29 34;
+    --page: 34 34 34;
+    --subtle: 17 17 17;
+    --popover: 34 34 34;
     --fg: 255 255 255;
-    --fg-muted: 179 169 174;
+    --fg-muted: 170 170 170;
     --fg-inverse: 0 0 0;
-    --line: 61 50 57;
-    --line-strong: 138 127 133;
+    --line: 68 68 68;
+    --line-strong: 170 170 170;
     --link: 253 172 205;
-    --chip: 52 42 48;
-    --chip-hover: 61 50 57;
+    --chip: 17 17 17;
+    --chip-hover: 68 68 68;
     --chip-ink: 253 172 205;
     --chart: 253 172 205;
     --focus: 91 132 255;
@@ -206,8 +206,8 @@
   }
 
   .dark .surface-swap {
-    --page: 37 29 34;
-    --subtle: 26 20 24;
+    --page: 34 34 34;
+    --subtle: 17 17 17;
   }
 
   .surface-brand {
