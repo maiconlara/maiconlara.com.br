@@ -142,7 +142,7 @@ export const CodingCounter = () => {
     { value: elapsed?.days ?? 0, labels: t.units.days },
   ];
 
-  // Data fixa em Brasília, formatada por locale — determinística no SSR e no cliente
+  // Data fixa em Brasília, formatada por locale, determinística no SSR e no cliente
   const startDate = new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",

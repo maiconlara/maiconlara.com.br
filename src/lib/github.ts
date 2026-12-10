@@ -38,7 +38,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Dockerfile: "#384d54",
 };
 
-const FALLBACK_COLOR = "#a78bfa"; // matches the violet primary
+const FALLBACK_COLOR = "#fdaccd";
 
 const colorFor = (language: string) =>
   LANGUAGE_COLORS[language] ?? FALLBACK_COLOR;
@@ -128,7 +128,7 @@ interface ContributionData {
 
 // Pulls the authenticated user's contribution calendar via GraphQL.
 // Using `viewer` (instead of `user(login:)`) means private contributions are
-// included automatically as long as the token has access — no extra setting
+// included automatically as long as the token has access, no extra setting
 // in the user's public profile required.
 async function getContributionData(): Promise<ContributionData | null> {
   if (!process.env.GITHUB_TOKEN) return null;

@@ -2,74 +2,77 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 
-import { cn } from "@/lib/utils";
+import { ButtonLink } from "@/components/ui/button-link";
 import { useDictionary, useLocale } from "@/i18n/dictionary-context";
+import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./language-switcher";
+import { Logo } from "./logo";
+import { MobileNav, type NavItem } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   const pathname = usePathname();
   const dict = useDictionary();
   const locale = useLocale();
-
-  const navItems = [
-    { path: "", label: dict.header.nav.home },
-    { path: "/about", label: dict.header.nav.about },
-    { path: "/projects", label: dict.header.nav.projects },
-    { path: "/contact", label: dict.header.nav.contact },
-  ];
-
   const localePrefix = `/${locale}`;
 
+  const buildNavItem = (path: string, label: string): NavItem => {
+    const href = `${localePrefix}${path}`;
+    const isActive = pathname === href || (path !== "" && Boolean(pathname?.startsWith(href)));
+    return { href, label, isActive };
+  };
+
+  const desktopItems = [
+    buildNavItem("", dict.header.nav.home),
+    buildNavItem("/about", dict.header.nav.about),
+    buildNavItem("/projects", dict.header.nav.projects),
+  ];
+  const mobileItems = [...desktopItems, buildNavItem("/contact", dict.header.nav.contact)];
+
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-border/50"
-    >
-      <div className="container flex items-center justify-between h-16">
-        <nav className="flex items-center gap-4 sm:gap-6">
-          {navItems.map((item) => {
-            const href = `${localePrefix}${item.path}`;
-            const isActive =
-              pathname === href ||
-              (item.path !== "" && pathname?.startsWith(href));
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-page">
+      <div className="container flex h-16 items-center justify-between gap-6 md:h-20">
+        <Link
+          href={localePrefix}
+          aria-label={dict.header.logoLabel}
+          className="transition-ui hover:opacity-60"
+        >
+          <Logo hasMark={false} />
+        </Link>
 
-            return (
-              <Link
-                key={item.path}
-                href={href}
-                className={cn(
-                  "relative py-1 text-sm transition-colors",
-                  isActive
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {item.label}
-
-                <motion.span
-                  initial={false}
-                  animate={{
-                    scaleX: isActive ? 1 : 0,
-                    opacity: isActive ? 1 : 0,
-                  }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="absolute left-0 right-0 -bottom-1 h-[2px] origin-center bg-violet-500 rounded-full"
-                />
-              </Link>
-            );
-          })}
+        <nav aria-label={dict.footer.navHeading} className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {desktopItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={item.isActive ? "page" : undefined}
+                  className={cn(
+                    "text-small font-medium transition-ui hover:opacity-60",
+                    item.isActive ? "text-fg" : "text-fg-muted",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="flex items-center gap-1">
-          <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <span className="ml-1 hidden lg:inline-flex">
+            <ButtonLink href={`${localePrefix}/contact`} size="sm" icon={false}>
+              {dict.header.cta}
+            </ButtonLink>
+          </span>
           <LanguageSwitcher />
+          <ThemeToggle />
+          <span className="lg:hidden">
+            <MobileNav items={mobileItems} />
+          </span>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import {
+  RiBarChartBoxLine,
   RiCalendarLine,
   RiCodeLine,
-  RiLineChartLine,
   RiStarLine,
   RiUserStarLine,
 } from "@remixicon/react";
@@ -18,6 +18,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Reveal } from "@/components/ui/reveal";
 import {
   useDictionary,
   useLocale,
@@ -62,6 +63,35 @@ const WEEKDAY_KEY_MAP: Record<string, WeekdayKey> = {
   Sat: "sat",
   Sun: "sun",
 };
+
+const EASE_OUT = [0.2, 0, 0, 1] as const;
+
+const CONTRIBUTION_LEVELS = [
+  "bg-page",
+  "bg-chart/25",
+  "bg-chart/45",
+  "bg-chart/70",
+  "bg-chart",
+];
+
+const panelStyles = "rounded-card bg-subtle p-6 md:p-8";
+const tooltipStyles =
+  "rounded-card border-line bg-popover px-2.5 py-1.5 font-mono text-tiny text-fg shadow-none";
+
+function PanelTitle({
+  icon: Icon,
+  children,
+}: {
+  icon: typeof RiCalendarLine;
+  children: string;
+}) {
+  return (
+    <h3 className="h5 flex items-center gap-2.5">
+      <Icon className="size-5 text-link" aria-hidden="true" />
+      {children}
+    </h3>
+  );
+}
 
 export function Dashboard() {
   const dict = useDictionary();
@@ -155,13 +185,13 @@ export function Dashboard() {
       year: "numeric",
     });
 
-  const intensityClass = (count: number) => {
-    if (count === 0) return "bg-secondary";
+  const getContributionLevelClass = (count: number) => {
+    if (count === 0) return CONTRIBUTION_LEVELS[0];
     const ratio = count / contributionMax;
-    if (ratio > 0.75) return "bg-primary";
-    if (ratio > 0.5) return "bg-primary/70";
-    if (ratio > 0.25) return "bg-primary/40";
-    return "bg-primary/20";
+    if (ratio > 0.75) return CONTRIBUTION_LEVELS[4];
+    if (ratio > 0.5) return CONTRIBUTION_LEVELS[3];
+    if (ratio > 0.25) return CONTRIBUTION_LEVELS[2];
+    return CONTRIBUTION_LEVELS[1];
   };
 
   const weeklyActivity = data?.weeklyActivity ?? [
@@ -200,163 +230,155 @@ export function Dashboard() {
     });
 
   return (
-    <div className="container px-0 pb-6">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div className="flex flex-col gap-4 md:gap-6">
+      <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
         {stats.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className="p-6 rounded-xl bg-card border border-border card-hover text-center"
-          >
-            <stat.icon className="w-6 h-6 text-primary mx-auto mb-3" />
-            {stat.value ? (
-              <span className="text-3xl font-bold text-gradient">
-                {stat.value}
-              </span>
-            ) : (
-              <span
-                aria-hidden
-                className="block mx-auto h-8 w-16 rounded-md bg-secondary animate-pulse"
-              />
-            )}
-            <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
-          </motion.div>
+          <li key={stat.label}>
+            <Reveal index={index}>
+              <div className={cn(panelStyles, "flex h-full flex-col gap-10")}>
+                <stat.icon className="size-5 text-fg-muted" aria-hidden="true" />
+                <div className="flex flex-col gap-2">
+                  {stat.value ? (
+                    <span className="font-mono text-4xl font-medium tabular-nums tracking-tight text-fg md:text-5xl">
+                      {stat.value}
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="block h-10 w-20 animate-pulse rounded-card bg-page md:h-12"
+                    />
+                  )}
+                  <p className="text-small text-fg-muted">{stat.label}</p>
+                </div>
+              </div>
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="p-6 rounded-xl bg-card border border-border"
-        >
-          <div className="flex items-center gap-2 mb-6">
-            <RiCalendarLine className="w-5 h-5 text-primary" />
-            <h3 className="font-semibold">{d.weeklyActivity}</h3>
+      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+        <Reveal>
+          <div className={cn(panelStyles, "flex h-full flex-col gap-8")}>
+            <PanelTitle icon={RiCalendarLine}>{d.weeklyActivity}</PanelTitle>
+
+            <TooltipProvider delayDuration={80} skipDelayDuration={200}>
+              <div className="mt-auto flex h-36 items-end justify-between gap-2 sm:gap-3">
+                {weeklyActivity.map((day, index) => {
+                  const ratio = day.commits / maxCommits;
+                  const targetHeight =
+                    day.commits === 0 ? 0 : Math.max(ratio * 100, 8);
+
+                  const dayLabel = translateDay(day.day);
+                  const label = day.date ? formatDate(day.date) : dayLabel;
+
+                  return (
+                    <Tooltip key={day.day + index}>
+                      <TooltipTrigger asChild>
+                        <div className="flex h-full flex-1 cursor-default flex-col items-center justify-end gap-2">
+                          <div className="relative flex w-full flex-1 items-end rounded-[4px] bg-page">
+                            <motion.div
+                              initial={{ height: 0 }}
+                              whileInView={{ height: `${targetHeight}%` }}
+                              viewport={{ once: true }}
+                              transition={{
+                                delay: 0.2 + index * 0.06,
+                                duration: 0.6,
+                                ease: EASE_OUT,
+                              }}
+                              className={cn(
+                                "w-full rounded-[4px] bg-chart",
+                                isLoading && "animate-pulse"
+                              )}
+                            />
+                          </div>
+                          <span className="font-mono text-tiny leading-none text-fg-muted">
+                            {dayLabel}
+                          </span>
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent side="top" className={tooltipStyles}>
+                        {commitsLabel(day.commits, label)}
+                      </TooltipContent>
+                    </Tooltip>
+                  );
+                })}
+              </div>
+            </TooltipProvider>
           </div>
+        </Reveal>
 
-          <TooltipProvider delayDuration={80} skipDelayDuration={200}>
-            <div className="flex items-end justify-between h-32 gap-2">
-              {weeklyActivity.map((day, index) => {
-                const ratio = day.commits / maxCommits;
-                const targetHeight =
-                  day.commits === 0 ? 0 : Math.max(ratio * 100, 8);
+        <Reveal index={1}>
+          <div className={cn(panelStyles, "flex h-full flex-col gap-8")}>
+            <PanelTitle icon={RiBarChartBoxLine}>{d.topLanguages}</PanelTitle>
 
-                const dayLabel = translateDay(day.day);
-                const label = day.date ? formatDate(day.date) : dayLabel;
-
-                return (
-                  <Tooltip key={day.day + index}>
-                    <TooltipTrigger asChild>
-                      <div className="flex-1 h-full flex flex-col items-center justify-end gap-2 cursor-default">
-                        <motion.div
-                          initial={{ height: 0 }}
-                          animate={{ height: `${targetHeight}%` }}
-                          transition={{
-                            delay: 0.5 + index * 0.1,
-                            duration: 0.5,
-                          }}
-                          className={`w-full rounded-t-md bg-gradient-to-t from-primary/50 to-primary ${
-                            isLoading ? "animate-pulse" : ""
-                          }`}
-                        />
-                        <span className="text-xs text-muted-foreground leading-none">
-                          {dayLabel}
+            <ul className="flex flex-col gap-5">
+              {isLoading || languages.length === 0
+                ? Array.from({ length: 4 }).map((_, i) => (
+                    <li key={i} className="flex flex-col gap-2">
+                      <div className="flex justify-between">
+                        <span className="h-4 w-20 animate-pulse rounded bg-page" />
+                        <span className="h-4 w-8 animate-pulse rounded bg-page" />
+                      </div>
+                      <div className="h-1.5 animate-pulse rounded-full bg-page" />
+                    </li>
+                  ))
+                : languages.map((lang, index) => (
+                    <li key={lang.name} className="flex flex-col gap-2">
+                      <div className="flex items-baseline justify-between text-small">
+                        <span className="text-fg">{lang.name}</span>
+                        <span className="font-mono text-tiny tabular-nums text-fg-muted">
+                          {lang.percentage}%
                         </span>
                       </div>
-                    </TooltipTrigger>
-                    <TooltipContent side="top" className="text-xs">
-                      {commitsLabel(day.commits, label)}
-                    </TooltipContent>
-                  </Tooltip>
-                );
-              })}
-            </div>
-          </TooltipProvider>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="p-6 rounded-xl bg-card border border-border"
-        >
-          <div className="flex items-center gap-2 mb-6">
-            <RiLineChartLine className="w-5 h-5 text-primary" />
-            <h3 className="font-semibold">{d.topLanguages}</h3>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-page">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${lang.percentage}%` }}
+                          viewport={{ once: true }}
+                          transition={{
+                            delay: 0.2 + index * 0.08,
+                            duration: 0.6,
+                            ease: EASE_OUT,
+                          }}
+                          className={cn(
+                            "h-full rounded-full",
+                            index === 0 ? "bg-chart" : "bg-chart/50"
+                          )}
+                        />
+                      </div>
+                    </li>
+                  ))}
+            </ul>
           </div>
-
-          <div className="space-y-4">
-            {isLoading || languages.length === 0
-              ? Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i}>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span className="h-4 w-20 rounded bg-secondary animate-pulse" />
-                      <span className="h-4 w-8 rounded bg-secondary animate-pulse" />
-                    </div>
-                    <div className="h-2 rounded-full bg-secondary overflow-hidden animate-pulse" />
-                  </div>
-                ))
-              : languages.map((lang, index) => (
-                  <div key={lang.name}>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span>{lang.name}</span>
-                      <span className="text-muted-foreground">
-                        {lang.percentage}%
-                      </span>
-                    </div>
-                    <div className="h-2 rounded-full bg-secondary overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${lang.percentage}%` }}
-                        transition={{
-                          delay: 0.6 + index * 0.1,
-                          duration: 0.5,
-                        }}
-                        className={cn("h-full rounded-full")}
-                        style={{ backgroundColor: lang.color }}
-                      />
-                    </div>
-                  </div>
-                ))}
-          </div>
-        </motion.div>
+        </Reveal>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-        className="mt-6 p-6 rounded-xl bg-card border border-border"
-      >
-        <div className="flex items-baseline justify-between gap-4 mb-4 flex-wrap">
-          <h3 className="font-semibold">{d.contributionGraph}</h3>
-          {data?.contributionTotal ? (
-            <span className="text-xs text-muted-foreground">
-              {interpolate(d.contributionsLastYear, {
-                count: data.contributionTotal.toLocaleString(locale),
-              })}
-            </span>
-          ) : null}
-        </div>
+      <Reveal>
+        <div className={panelStyles}>
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+            <PanelTitle icon={RiCodeLine}>{d.contributionGraph}</PanelTitle>
+            {data?.contributionTotal ? (
+              <span className="font-mono text-tiny text-fg-muted">
+                {interpolate(d.contributionsLastYear, {
+                  count: data.contributionTotal.toLocaleString(locale),
+                })}
+              </span>
+            ) : null}
+          </div>
 
-        {isLoading ? (
-          <div className="w-full aspect-[53/7] rounded-md bg-secondary/40 animate-pulse" />
-        ) : contribution.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-10 text-center">
-            {interpolate(d.contributionUnavailable, {
-              scope: "read:user",
-            })}
-          </p>
-        ) : (
-          <TooltipProvider delayDuration={60} skipDelayDuration={200}>
-            <div className="w-full">
-              <div className="flex mb-1 ">
+          {isLoading ? (
+            <div className="aspect-[53/7] w-full animate-pulse rounded-card bg-page" />
+          ) : contribution.length === 0 ? (
+            <p className="py-10 text-center text-small text-fg-muted">
+              {interpolate(d.contributionUnavailable, {
+                scope: "read:user",
+              })}
+            </p>
+          ) : (
+            <TooltipProvider delayDuration={60} skipDelayDuration={200}>
+              <div className="w-full">
                 <div
-                  className="grid gap-[3px] text-[10px] text-muted-foreground w-full"
+                  className="mb-1.5 grid w-full gap-[3px] font-mono text-[10px] text-fg-muted"
                   style={{
                     gridTemplateColumns: `repeat(${contributionWeeks.length}, minmax(0, 1fr))`,
                   }}
@@ -364,17 +386,15 @@ export function Dashboard() {
                   {contributionWeeks.map((_, i) => (
                     <span
                       key={i}
-                      className="leading-3 whitespace-nowrap overflow-visible"
+                      className="overflow-visible whitespace-nowrap leading-3"
                     >
                       {monthLabels[i] ?? ""}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              <div className="flex gap-1 items-stretch w-full">
                 <div
-                  className="grid flex-1 min-w-0 gap-[3px]"
+                  className="grid w-full min-w-0 gap-[3px]"
                   style={{
                     aspectRatio: `${contributionWeeks.length} / 7`,
                     gridTemplateColumns: `repeat(${contributionWeeks.length}, minmax(0, 1fr))`,
@@ -390,23 +410,14 @@ export function Dashboard() {
                       return (
                         <Tooltip key={`${wi}-${di}-${day.date}`}>
                           <TooltipTrigger asChild>
-                            <motion.div
-                              initial={{ opacity: 0, scale: 0.3 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              transition={{
-                                delay: 0.3 + (wi * 7 + di) * 0.002,
-                                duration: 0.2,
-                              }}
+                            <div
                               className={cn(
-                                "rounded-[2px] cursor-default",
-                                intensityClass(day.count)
+                                "cursor-default rounded-[2px]",
+                                getContributionLevelClass(day.count)
                               )}
                             />
                           </TooltipTrigger>
-                          <TooltipContent
-                            side="top"
-                            className="text-xs px-2 py-1"
-                          >
+                          <TooltipContent side="top" className={tooltipStyles}>
                             {contributionsLabel(day.count, formatDate(day.date))}
                           </TooltipContent>
                         </Tooltip>
@@ -414,21 +425,19 @@ export function Dashboard() {
                     })
                   )}
                 </div>
-              </div>
 
-              <div className="flex items-center justify-end gap-1.5 mt-3 text-[10px] text-muted-foreground">
-                <span>{d.less}</span>
-                <div className="w-3 h-3 rounded-[2px] bg-secondary" />
-                <div className="w-3 h-3 rounded-[2px] bg-primary/20" />
-                <div className="w-3 h-3 rounded-[2px] bg-primary/40" />
-                <div className="w-3 h-3 rounded-[2px] bg-primary/70" />
-                <div className="w-3 h-3 rounded-[2px] bg-primary" />
-                <span>{d.more}</span>
+                <div className="mt-4 flex items-center justify-end gap-1.5 font-mono text-[10px] text-fg-muted">
+                  <span className="mr-1">{d.less}</span>
+                  {CONTRIBUTION_LEVELS.map((level) => (
+                    <div key={level} className={cn("size-3 rounded-[2px]", level)} />
+                  ))}
+                  <span className="ml-1">{d.more}</span>
+                </div>
               </div>
-            </div>
-          </TooltipProvider>
-        )}
-      </motion.div>
+            </TooltipProvider>
+          )}
+        </div>
+      </Reveal>
     </div>
   );
 }

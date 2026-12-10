@@ -1,10 +1,10 @@
 {
   "metadata": {
     "siteName": "Maicon Lara",
-    "defaultTitle": "Maicon Lara | Frontend & Fullstack Developer",
+    "defaultTitle": "Maicon Lara | Software Engineer",
     "titleTemplate": "%s | Maicon Lara",
-    "description": "Mid-Level Fullstack Developer with 3+ years of experience, specialized in creating scalable and high-performance applications. I work mainly with Next.js, TypeScript, React and Node.js, always aiming maintainable code and outstanding user experiences.",
-    "shortDescription": "Mid-Level Fullstack Developer with 3+ years of experience, specialized in creating scalable and high-performance applications.",
+    "description": "Software Engineer with 3+ years of experience, specialized in creating scalable and high-performance applications. I work mainly with Next.js, TypeScript, React and Node.js, always aiming maintainable code and outstanding user experiences.",
+    "shortDescription": "Software Engineer with 3+ years of experience, specialized in creating scalable and high-performance applications.",
     "ogAlt": "Maicon Lara's portfolio",
     "pages": {
       "about": "About",
@@ -21,6 +21,13 @@
       "projects": "Projects",
       "contact": "Contact"
     },
+    "cta": "Let's talk",
+    "logoLabel": "Maicon Lara, home page",
+    "skipLink": "Skip to content",
+    "menu": {
+      "open": "Open menu",
+      "close": "Close menu"
+    },
     "language": {
       "label": "Language",
       "switchTo": "Switch to {language}"
@@ -34,35 +41,32 @@
     }
   },
   "hero": {
-    "greeting": "Hello!",
-    "name": "I'm Maicon",
     "location": "Curitiba, Paraná, Brazil",
     "availability": "Open to opportunities",
-    "bioRole": "Mid-Level Fullstack Developer",
+    "bioRole": "Software Engineer",
     "bioBefore": "",
     "bioMiddle": "with 3+ years of experience, specialized in creating scalable and high-performance applications. I work mainly with",
     "bioAnd": "and",
-    "bioAfter": ", always aiming maintainable code and outstanding user experiences."
+    "bioAfter": ", always aiming maintainable code and outstanding user experiences.",
+    "ctaContact": "Get in touch",
+    "ctaProjects": "See projects"
   },
   "home": {
-    "cards": {
-      "about": {
-        "title": "About",
-        "description": "Take a look into my career."
-      },
-      "projects": {
-        "title": "Projects",
-        "description": "Some of my great works"
-      },
-      "stack": {
-        "title": "Languages & Tools",
-        "description": "Technologies I work with"
-      },
-      "contact": {
-        "title": "Contact",
-        "description": "Lets talk!",
-        "cta": "Get in touch"
-      }
+    "activity": {
+      "eyebrow": "Activity",
+      "title": "What GitHub keeps track of",
+      "lead": "Pulled from my GitHub, refreshed every hour."
+    },
+    "career": {
+      "eyebrow": "Path",
+      "title": "Career and projects",
+      "lead": "Companies I've worked at and projects shipped for clients.",
+      "careerTitle": "Career",
+      "cta": "See the full timeline"
+    },
+    "projects": {
+      "visit": "Visit site",
+      "cta": "See all projects"
     }
   },
   "dashboard": {
@@ -92,26 +96,74 @@
     "contributionUnavailable": "Contribution data unavailable. A GitHub token with {scope} scope is required."
   },
   "about": {
-    "title": "About",
+    "title": "My path so far",
     "subtitle": "A deeper look into my professional and personal journey. Here's a timeline of the major milestones that shaped who I am today as a developer and person.",
-    "back": "Back",
     "viewStack": "View my tech stack",
     "current": "Current",
+    "ai": {
+      "eyebrow": "AI in development",
+      "title": "Agents inside the workflow, not after it",
+      "lead": "I work with coding agents every day. What interests me is the process around them: the real gain isn't typing less code, it's having review, tests and standards built into the path.",
+      "items": {
+        "separateRoles": {
+          "title": "Separate roles",
+          "description": "Several agents, each with one job: planning, implementation, QA, and security and standards review. Each agent owns its own files."
+        },
+        "fixUntilPass": {
+          "title": "Fix until it passes",
+          "description": "Fix rounds that only end when the review approves, with token cost measured at every stage."
+        },
+        "realContext": {
+          "title": "Real context",
+          "description": "Jira and Figma connected through MCP, and every delivery validated with E2E tests against the app running locally."
+        },
+        "repoStandards": {
+          "title": "Standards in the repo",
+          "description": "Project rules are written and versioned in the repository itself, so the team and the agents follow the same architecture."
+        }
+      }
+    },
     "timeline": {
       "stays": {
-        "role": "Full Stack Engineer",
+        "role": "Software Engineer",
         "period": "Feb 2026 - Present",
-        "description": "Creating innovative web and mobile solutions."
+        "description": "I work on Stays Ignite, the internal platform every company app is built from: a cross-platform monorepo in React Native, Expo and TypeScript.",
+        "highlights": [
+          "Architected internationalization: a code scanner built on the TypeScript Compiler API finds translation keys on its own, and syncing runs at build time with no manual PRs.",
+          "Built Translation Manager, an internal app where the product team edits translations without depending on developers.",
+          "I develop the shared design system (@ignite/ui) with NativeWind and worked on Task Manager, a Kanban board with React Query."
+        ]
+      },
+      "node": {
+        "title": "Node Tecnologia",
+        "role": "Tech Lead · part-time",
+        "period": "Jan 2026 - Present",
+        "description": "I lead end-to-end delivery of custom software for clients in manufacturing, industrial IoT, healthcare and marketing.",
+        "highlights": [
+          "Manufacturing management system with offline mode for the factory floor, plus a React Native delivery app.",
+          "Prospect+, an AI-powered B2B prospecting SaaS, and AI features for a fleet monitoring platform.",
+          "I review and merge the team's PRs, with conventions versioned in the repository for both the team and coding agents."
+        ]
       },
       "analitica": {
         "role": "Mid-Level Full Stack Developer",
         "period": "Jul 2025 - Jan 2026",
-        "description": "Contributing to enterprise full-stack development using Next.js and Nest.js."
+        "description": "Led the front-end and bridged IT and Operations, with Next.js, NestJS and GraphQL.",
+        "highlights": [
+          "Critical pages around 70% faster by replacing direct MongoDB queries with summaries stored in PostgreSQL.",
+          "Application memory usage cut from 13 GB to 5 GB.",
+          "Legacy PHP pages rewritten in Next.js, Node and GraphQL, and real-time fleet maps with OpenLayers."
+        ]
       },
       "belogicMid": {
         "role": "Mid-Level Frontend Developer",
         "period": "Mar 2025 - Jul 2025",
-        "description": "Contributing to enterprise full-stack development using Next.js and Nest.js."
+        "description": "Owned the entire front-end of large projects such as Grupo Boticário and Unimed: estimates, architecture and development.",
+        "highlights": [
+          "Internationalization with server-side rendering for SEO, and corporate sign-in through Azure AD (MSAL).",
+          "A page builder with templates, colors, fonts, media and live preview.",
+          "Card and Pix payments, with access unlocked automatically once payment is confirmed."
+        ]
       },
       "ufpr": {
         "title": "Bachelor's Degree",
@@ -122,44 +174,115 @@
       "belogicJunior": {
         "role": "Junior Frontend Developer",
         "period": "Jun 2024 - Mar 2025",
-        "description": "Contributing to enterprise full-stack development using Next.js and Nest.js."
+        "description": "Maintained and refactored React systems and connected CMSs such as Prismic to Next.js routes.",
+        "highlights": [
+          "Refactored a real estate sales application and got it working again in 3 days.",
+          "Technical support to other developers on new features and fixes."
+        ]
       },
       "adamRobo": {
         "title": "Adam Robo",
-        "period": "Jun 2023 - Jun 2024"
+        "period": "Jun 2023 - Jun 2024",
+        "role": "Junior Full Stack Developer",
+        "description": "Started on the front-end with React and TypeScript and moved to full stack, also maintaining legacy PHP systems.",
+        "highlights": [
+          "Helped onboard new developers onto React with TypeScript."
+        ]
       }
     }
   },
   "stack": {
     "title": "Languages & Tools",
-    "subtitle": "The technologies I use daily to build modern, scalable, and performant web applications.",
+    "subtitle": "The technologies I use daily to build modern, scalable, and performant web and mobile applications.",
     "back": "Back to About",
     "alwaysLearning": "Always Learning",
     "alwaysLearningText": "The tech landscape is always evolving, and so am I. I'm constantly exploring new technologies and best practices to deliver better solutions.",
     "categories": {
       "languages": "Languages",
       "frontend": "Frontend",
+      "mobile": "Mobile",
       "backend": "Backend",
       "databases": "Databases",
+      "ai": "AI",
       "devops": "DevOps & Tools",
       "design": "Design"
     }
   },
   "projects": {
-    "title": "Projects",
+    "title": "Recent work",
     "subtitle": "A collection of my recent work. Each project represents a unique challenge and an opportunity to push the boundaries of what's possible on the web.",
-    "back": "Back",
     "loadError": "Could not load projects from GitHub right now.",
     "noDescription": "No description provided.",
     "wantMore": "Want to see more? Check out my GitHub for additional projects.",
     "viewGitHub": "View GitHub Profile",
     "viewOnGitHub": "View {name} on GitHub",
-    "viewLive": "View {name} live site"
+    "viewLive": "View {name} live site",
+    "clientWork": "Client project",
+    "conceptWork": "Concept project",
+    "publicRepo": "Public repository",
+    "delivered": {
+      "title": "Shipped projects",
+      "items": {
+        "prospectPlus": {
+          "name": "Prospect+",
+          "description": "B2B prospecting SaaS: pick a region, radius and niche and get companies ranked by a Lead Score that explains every point.",
+          "highlights": [
+            "AI that finds and scores leads and writes the sales pitch",
+            "Map, PDF sales proposal and background processing",
+            "Subscription billing"
+          ]
+        },
+        "eisenfer": {
+          "name": "Eisenfer management system and delivery app",
+          "description": "Management for Eisenfer's metal roofing and styrofoam factory: orders, production, inventory, deliveries and audit trail in a single flow.",
+          "highlights": [
+            "Production 70% faster after rollout",
+            "Drag-and-drop production calendar, role-based access and offline mode",
+            "React Native driver app with routes, photo proof of delivery and updates without going through the app store"
+          ]
+        },
+        "fleetAi": {
+          "name": "AI for fleet monitoring",
+          "description": "AI features for an industrial fleet monitoring platform.",
+          "highlights": [
+            "AI chat over the platform's data, using MCP",
+            "Automatically generated PDF reports",
+            "Dashboard rewritten in Next.js and React Query"
+          ]
+        },
+        "italianWine": {
+          "name": "Italian Wine LP",
+          "description": "Concept landing page for a family winery in Vale dos Vinhedos, built as an art direction and performance study.",
+          "highlights": [
+            "Editorial layout with a full-bleed image and serif type, far from a template look",
+            "A narrative that runs from terroir to booking a visit"
+          ]
+        },
+        "boticario": {
+          "name": "Grupo Boticário Supplier Portal",
+          "description": "Grupo Boticário's official channel with its suppliers and partners, integrating the group's internal platforms with an external CMS.",
+          "highlights": [
+            "Three languages (PT, EN and ES), with server-side rendering for SEO",
+            "Content and compliance documents in Prismic, with dynamic routing",
+            "A hub for the supplier's everyday tools, previously scattered"
+          ]
+        },
+        "unimed": {
+          "name": "Unimed Laboratório Portal",
+          "description": "Institutional and services portal for Unimed Laboratório. I owned the entire front-end, including the mobile version, which wasn't in the original scope.",
+          "highlights": [
+            "Exam and vaccine catalog with dynamic routing",
+            "Branch finder and sample collection scheduling",
+            "Email contact through Resend and integration with Unimed Curitiba's results system"
+          ]
+        }
+      }
+    },
+    "reposTitle": "On GitHub"
   },
   "contact": {
     "title": "Let's Connect!",
     "subtitle": "Have a project in mind or just want to chat? I'd love to hear from you. Feel free to reach out through any of the channels below.",
-    "back": "Back",
     "emailNote": "The fastest way to reach me",
     "location": {
       "title": "Location",
@@ -180,7 +303,22 @@
       "days": { "one": "day", "other": "days" }
     }
   },
+  "cta": {
+    "eyebrow": "Contact",
+    "title": "Got a project in mind?",
+    "description": "I reply within 24 hours. Email is the fastest way.",
+    "button": "See other channels"
+  },
+  "footer": {
+    "tagline": "Software engineer in Curitiba, Brazil. Web applications with Next.js, TypeScript and Node.js.",
+    "navHeading": "Navigation",
+    "contactHeading": "Contact",
+    "socialLabel": "Social profiles",
+    "rights": "All rights reserved.",
+    "coding": "Coding since 2022"
+  },
   "notFound": {
+    "eyebrow": "Error 404",
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has been moved.",
     "backHome": "Back to Home"

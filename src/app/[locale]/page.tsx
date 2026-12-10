@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { CareerItems } from "@/components/home/career-items";
+import { CtaBlock } from "@/components/layout/cta-block";
 import { Dashboard } from "@/components/ui/dashboard";
+import { SectionHeader } from "@/components/ui/section-header";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/config";
 
@@ -18,12 +20,44 @@ export async function generateMetadata({
   return { title: dict.metadata.defaultTitle };
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: PageProps) {
+  const { locale } = await params;
+  if (!isLocale(locale)) return null;
+  const dict = await getDictionary(locale as Locale);
+  const home = dict.home;
+
   return (
-    <div className="container pb-20">
+    <>
       <HeroSection />
-      <Dashboard />
-      <CareerItems />
-    </div>
+
+      <section aria-labelledby="activity-title" className="section-md">
+        <div className="container flex flex-col gap-12">
+          <SectionHeader
+            id="activity-title"
+            eyebrow={home.activity.eyebrow}
+            title={home.activity.title}
+            lead={home.activity.lead}
+            layout="split"
+          />
+          <Dashboard />
+        </div>
+      </section>
+
+      <section aria-labelledby="career-title" className="surface-swap bg-page section-md">
+        <div className="container flex flex-col gap-12">
+          <SectionHeader
+            id="career-title"
+            eyebrow={home.career.eyebrow}
+            title={home.career.title}
+            lead={home.career.lead}
+            cta={{ label: home.projects.cta, href: `/${locale}/projects` }}
+            layout="split"
+          />
+          <CareerItems />
+        </div>
+      </section>
+
+      <CtaBlock copy={dict.cta} locale={locale} />
+    </>
   );
 }

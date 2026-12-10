@@ -1,88 +1,50 @@
-"use client";
+import { RiSparkling2Line } from "@remixicon/react";
 
-import { motion } from "framer-motion";
-import { useDictionary } from "@/i18n/dictionary-context";
+import type { Dictionary } from "@/i18n/get-dictionary";
+import { Reveal } from "@/components/ui/reveal";
+import { TECH_CATEGORIES } from "@/lib/tech-stack";
 
-export const TechCategories = () => {
-  const dict = useDictionary();
-  const cats = dict.stack.categories;
+interface TechCategoriesProps {
+  copy: Dictionary["stack"];
+}
 
-  const techCategories = [
-    {
-      title: cats.languages,
-      items: ["TypeScript", "JavaScript", "Java", "SQL"],
-    },
-    {
-      title: cats.frontend,
-      items: [
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Framer Motion",
-        "RNative",
-        "React Query",
-      ],
-    },
-    {
-      title: cats.backend,
-      items: ["Node.js", "Express", "NestJS", "GraphQL", "REST APIs"],
-    },
-    {
-      title: cats.databases,
-      items: ["PostgreSQL", "MongoDB", "Redis", "Prisma"],
-    },
-    {
-      title: cats.devops,
-      items: ["Git", "Docker", "Vercel", "AWS", "GitHub Actions", "Jest"],
-    },
-    {
-      title: cats.design,
-      items: ["Figma", "Responsive Design", "UI/UX Principles"],
-    },
-  ];
-
+export function TechCategories({ copy }: TechCategoriesProps) {
   return (
-    <>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {techCategories.map((category, categoryIndex) => (
-          <motion.div
-            key={category.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: categoryIndex * 0.1 }}
-            className="p-6 rounded-xl bg-card border border-border card-hover"
-          >
-            <h3 className="font-semibold text-primary mb-4">
-              {category.title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {category.items.map((item, itemIndex) => (
-                <motion.span
-                  key={item}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: categoryIndex * 0.1 + itemIndex * 0.05 }}
-                  className="px-3 py-1.5 rounded-md bg-secondary text-sm text-foreground cursor-default"
-                >
-                  {item}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+    <div className="flex flex-col gap-16 md:gap-24">
+      <ul className="border-b border-line">
+        {TECH_CATEGORIES.map((category, index) => (
+          <li key={category.key} className="border-t border-line">
+            <Reveal index={index}>
+              <div className="grid gap-5 py-8 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-12 md:py-10">
+                <h2 className="h4">{copy.categories[category.key]}</h2>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="mt-16 p-8 rounded-xl bg-card border border-primary text-center"
-      >
-        <h3 className="text-xl font-semibold mb-2">
-          {dict.stack.alwaysLearning}
-        </h3>
-        <p className="text-muted-foreground">{dict.stack.alwaysLearningText}</p>
-      </motion.div>
-    </>
+                <ul className="flex flex-wrap content-start gap-2">
+                  {category.items.map((techName) => (
+                    <li
+                      key={techName}
+                      className="rounded-pill border border-line bg-subtle px-3.5 py-1.5 text-small text-fg"
+                    >
+                      {techName}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+
+      <Reveal>
+        <div className="surface-dark flex flex-col gap-6 rounded-feature bg-page p-8 text-fg md:flex-row md:items-center md:gap-10 md:p-12">
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-card bg-brand text-black">
+            <RiSparkling2Line className="size-6" aria-hidden="true" />
+          </span>
+          <div className="flex flex-col gap-2">
+            <h2 className="h3">{copy.alwaysLearning}</h2>
+            <p className="body-md max-w-2xl text-fg-muted">{copy.alwaysLearningText}</p>
+          </div>
+        </div>
+      </Reveal>
+    </div>
   );
-};
+}
