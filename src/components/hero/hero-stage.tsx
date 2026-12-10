@@ -80,7 +80,7 @@ export function HeroStage() {
         <div className="flex items-center justify-between border-b border-line px-3 py-2.5 xl:px-4">
           <span className="inline-flex items-center gap-2 font-mono text-tiny text-fg">
             <span className="size-1.5 rounded-full bg-brand" />
-            maicon.ts
+            maico.ts
           </span>
           <span className="font-mono text-tiny text-fg-muted">TS</span>
         </div>

@@ -4,8 +4,14 @@ import Link from "next/link";
 import { RiArrowRightUpLine } from "@remixicon/react";
 
 import { Reveal } from "@/components/ui/reveal";
-import { OUT_OF_GITHUB_REPOS } from "@/lib/featured-repos";
+import { DELIVERED_PROJECTS, type DeliveredProject } from "@/lib/delivered-projects";
 import { interpolate, useDictionary, useLocale } from "@/i18n/dictionary-context";
+
+type LiveSiteProject = DeliveredProject & { homepage: string };
+
+const liveSiteProjects = DELIVERED_PROJECTS.filter(
+  (project): project is LiveSiteProject => project.homepage !== null,
+).slice(0, 2);
 
 interface CareerEntry {
   title: string;
@@ -22,13 +28,14 @@ export const CareerItems = () => {
 
   const careerEntries: CareerEntry[] = [
     { title: "stays.net", detail: t.stays.role, period: t.stays.period, isCurrent: true },
+    { title: t.node.title, detail: t.node.role, period: t.node.period, isCurrent: true },
     { title: "Analítica S/A", detail: t.analitica.role, period: t.analitica.period },
     {
       title: "Belogic",
       detail: t.belogicMid.role,
       period: `${t.belogicJunior.period.split(" - ")[0]} - ${t.belogicMid.period.split(" - ")[1]}`,
     },
-    { title: t.adamRobo.title, period: t.adamRobo.period },
+    { title: t.adamRobo.title, detail: t.adamRobo.role, period: t.adamRobo.period },
     { title: "UFPR", detail: `${t.ufpr.title} · ${t.ufpr.role}`, period: t.ufpr.period },
   ];
 
@@ -72,34 +79,38 @@ export const CareerItems = () => {
         </Link>
       </Reveal>
 
-      {OUT_OF_GITHUB_REPOS.slice(0, 2).map((project, index) => (
-        <Reveal key={project.id} index={index + 1}>
-          <a
-            href={project.homepage ?? `/${locale}/projects`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={interpolate(dict.projects.viewLive, { name: project.name })}
-            className="flex h-full flex-col gap-4 rounded-card bg-subtle p-6 transition-ui hover:opacity-85 md:p-8"
-          >
-            <p className="eyebrow text-fg-muted">{dict.projects.clientWork}</p>
-            <h3 className="h5 font-display">{project.name}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {project.topics.slice(0, 3).map((topic) => (
-                <li
-                  key={topic}
-                  className="rounded-pill bg-chip px-2.5 py-1 text-tiny font-medium text-chip-ink"
-                >
-                  {topic}
-                </li>
-              ))}
-            </ul>
-            <span className="mt-auto inline-flex items-center gap-2 pt-2 text-small font-medium text-link">
-              {copy.projects.visit}
-              <RiArrowRightUpLine className="size-4" aria-hidden="true" />
-            </span>
-          </a>
-        </Reveal>
-      ))}
+      {liveSiteProjects.map((project, index) => {
+        const projectName = dict.projects.delivered.items[project.key].name;
+
+        return (
+          <Reveal key={project.key} index={index + 1}>
+            <a
+              href={project.homepage}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={interpolate(dict.projects.viewLive, { name: projectName })}
+              className="flex h-full flex-col gap-4 rounded-card bg-subtle p-6 transition-ui hover:opacity-85 md:p-8"
+            >
+              <p className="eyebrow text-fg-muted">{dict.projects.clientWork}</p>
+              <h3 className="h5 font-display">{projectName}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {project.topics.slice(0, 3).map((topic) => (
+                  <li
+                    key={topic}
+                    className="rounded-pill bg-chip px-2.5 py-1 text-tiny font-medium text-chip-ink"
+                  >
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-auto inline-flex items-center gap-2 pt-2 text-small font-medium text-link">
+                {copy.projects.visit}
+                <RiArrowRightUpLine className="size-4" aria-hidden="true" />
+              </span>
+            </a>
+          </Reveal>
+        );
+      })}
     </div>
   );
 };

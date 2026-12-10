@@ -1,10 +1,10 @@
 {
   "metadata": {
     "siteName": "Maicon Lara",
-    "defaultTitle": "Maicon Lara | Desenvolvedor Frontend & Fullstack",
+    "defaultTitle": "Maicon Lara | Engenheiro de Software",
     "titleTemplate": "%s | Maicon Lara",
-    "description": "Desenvolvedor Fullstack pleno com mais de 3 anos de experiência, especializado em criar aplicações escaláveis e de alta performance. Trabalho principalmente com Next.js, TypeScript, React e Node.js, sempre buscando código sustentável e experiências de usuário excepcionais.",
-    "shortDescription": "Desenvolvedor Fullstack pleno com mais de 3 anos de experiência, especializado em criar aplicações escaláveis e de alta performance.",
+    "description": "Engenheiro de Software com mais de 3 anos de experiência, especializado em criar aplicações escaláveis e de alta performance. Trabalho principalmente com Next.js, TypeScript, React e Node.js, sempre buscando código sustentável e experiências de usuário excepcionais.",
+    "shortDescription": "Engenheiro de Software com mais de 3 anos de experiência, especializado em criar aplicações escaláveis e de alta performance.",
     "ogAlt": "Portfólio de Maicon Lara",
     "pages": {
       "about": "Sobre",
@@ -43,7 +43,7 @@
   "hero": {
     "location": "Curitiba, Paraná, Brasil",
     "availability": "Aberto a oportunidades",
-    "bioRole": "Desenvolvedor Fullstack Pleno",
+    "bioRole": "Engenheiro de Software",
     "bioBefore": "",
     "bioMiddle": "com mais de 3 anos de experiência, especializado em criar aplicações escaláveis e de alta performance. Trabalho principalmente com",
     "bioAnd": "e",
@@ -100,21 +100,70 @@
     "subtitle": "Um olhar mais profundo sobre a minha jornada profissional e pessoal. Aqui vai a linha do tempo dos principais marcos que moldaram quem sou hoje como desenvolvedor e pessoa.",
     "viewStack": "Veja a minha stack",
     "current": "Atual",
+    "ai": {
+      "eyebrow": "IA no desenvolvimento",
+      "title": "Agentes dentro do fluxo, não depois dele",
+      "lead": "Trabalho com agentes de código todos os dias. O que me interessa é o processo em volta deles: o ganho real não é digitar menos código, é ter revisão, teste e padrão já no caminho.",
+      "items": {
+        "separateRoles": {
+          "title": "Papéis separados",
+          "description": "Vários agentes, cada um com uma função: planejamento, implementação, QA e revisão de segurança e de padrões. Cada agente é dono dos seus arquivos."
+        },
+        "fixUntilPass": {
+          "title": "Correção até passar",
+          "description": "Rodadas de correção que só terminam quando a revisão aprova, com o custo de tokens medido em cada etapa."
+        },
+        "realContext": {
+          "title": "Contexto real",
+          "description": "Jira e Figma conectados via MCP, e cada entrega validada com testes E2E no app rodando local."
+        },
+        "repoStandards": {
+          "title": "Padrões no repositório",
+          "description": "As regras do projeto ficam escritas e versionadas no próprio repositório, e time e agentes seguem a mesma arquitetura."
+        }
+      }
+    },
     "timeline": {
       "stays": {
-        "role": "Engenheiro Fullstack",
+        "role": "Engenheiro de Software",
         "period": "Fev 2026 - Atual",
-        "description": "Criando soluções inovadoras para web e mobile."
+        "description": "Trabalho na Stays Ignite, a plataforma interna de onde saem os apps da empresa: um monorepo multiplataforma em React Native, Expo e TypeScript.",
+        "highlights": [
+          "Arquitetei a internacionalização: um leitor de código feito com a TypeScript Compiler API acha as chaves de tradução sozinho, e a sincronização roda no build, sem PR manual.",
+          "Construí o Translation Manager, app interno em que o time de produto edita as traduções sem depender de desenvolvedor.",
+          "Desenvolvo o design system compartilhado (@ignite/ui) com NativeWind e trabalhei no Task Manager, quadro Kanban com React Query."
+        ]
+      },
+      "node": {
+        "title": "Node Tecnologia",
+        "role": "Líder técnico · meio período",
+        "period": "Jan 2026 - Atual",
+        "description": "Lidero de ponta a ponta a entrega de software sob medida para clientes de indústria, IoT industrial, saúde e marketing.",
+        "highlights": [
+          "Sistema de gestão industrial com modo offline para o chão de fábrica e app de entregas em React Native.",
+          "Prospect+, SaaS de prospecção B2B com IA, e recursos de IA para uma plataforma de monitoramento de frotas.",
+          "Revisão e merge dos PRs do time, com convenções versionadas no repositório para o time e para os agentes de código."
+        ]
       },
       "analitica": {
         "role": "Desenvolvedor Fullstack Pleno",
         "period": "Jul 2025 - Jan 2026",
-        "description": "Contribuindo no desenvolvimento fullstack corporativo com Next.js e Nest.js."
+        "description": "Liderei o front-end e fiz a ponte entre TI e Operações, com Next.js, NestJS e GraphQL.",
+        "highlights": [
+          "Páginas críticas cerca de 70% mais rápidas, trocando consultas diretas ao MongoDB por resumos salvos no PostgreSQL.",
+          "Uso de memória da aplicação reduzido de 13 GB para 5 GB.",
+          "Páginas legadas em PHP reescritas em Next.js, Node e GraphQL, e mapas de frota em tempo real com OpenLayers."
+        ]
       },
       "belogicMid": {
         "role": "Desenvolvedor Frontend Pleno",
         "period": "Mar 2025 - Jul 2025",
-        "description": "Contribuindo no desenvolvimento fullstack corporativo com Next.js e Nest.js."
+        "description": "Responsável por todo o front-end de projetos de grande porte, como Grupo Boticário e Unimed: estimativa, arquitetura e desenvolvimento.",
+        "highlights": [
+          "Internacionalização com renderização no servidor para SEO e login corporativo via Azure AD (MSAL).",
+          "Plataforma de criação de páginas com templates, cores, fontes, mídias e pré-visualização.",
+          "Pagamento com cartão e Pix, com liberação automática de acesso após a confirmação."
+        ]
       },
       "ufpr": {
         "title": "Bacharelado",
@@ -125,25 +174,36 @@
       "belogicJunior": {
         "role": "Desenvolvedor Frontend Júnior",
         "period": "Jun 2024 - Mar 2025",
-        "description": "Contribuindo no desenvolvimento fullstack corporativo com Next.js e Nest.js."
+        "description": "Manutenção e refatoração de sistemas em React e integração de CMS, como o Prismic, às rotas do Next.js.",
+        "highlights": [
+          "Refatorei e deixei funcionando de novo, em 3 dias, uma aplicação de venda de empreendimentos.",
+          "Apoio técnico a outros desenvolvedores em novas funcionalidades e correções."
+        ]
       },
       "adamRobo": {
         "title": "Adam Robo",
-        "period": "Jun 2023 - Jun 2024"
+        "period": "Jun 2023 - Jun 2024",
+        "role": "Desenvolvedor Fullstack Júnior",
+        "description": "Comecei no front-end com React e TypeScript e passei a fullstack, mantendo também sistemas legados em PHP.",
+        "highlights": [
+          "Ajudei no onboarding de novos desenvolvedores na adoção de React com TypeScript."
+        ]
       }
     }
   },
   "stack": {
     "title": "Linguagens & Ferramentas",
-    "subtitle": "As tecnologias que uso diariamente para construir aplicações web modernas, escaláveis e performáticas.",
+    "subtitle": "As tecnologias que uso diariamente para construir aplicações web e mobile modernas, escaláveis e performáticas.",
     "back": "Voltar para Sobre",
     "alwaysLearning": "Sempre Aprendendo",
     "alwaysLearningText": "O cenário da tecnologia está em constante evolução, e eu também. Estou sempre explorando novas tecnologias e boas práticas para entregar melhores soluções.",
     "categories": {
       "languages": "Linguagens",
       "frontend": "Frontend",
+      "mobile": "Mobile",
       "backend": "Backend",
       "databases": "Bancos de dados",
+      "ai": "IA",
       "devops": "DevOps & Ferramentas",
       "design": "Design"
     }
@@ -158,7 +218,67 @@
     "viewOnGitHub": "Ver {name} no GitHub",
     "viewLive": "Ver site ao vivo de {name}",
     "clientWork": "Projeto de cliente",
-    "publicRepo": "Repositório público"
+    "conceptWork": "Projeto conceito",
+    "publicRepo": "Repositório público",
+    "delivered": {
+      "title": "Projetos entregues",
+      "items": {
+        "prospectPlus": {
+          "name": "Prospect+",
+          "description": "SaaS de prospecção B2B: a pessoa escolhe região, raio e nicho e recebe as empresas ordenadas por um Lead Score que explica cada ponto.",
+          "highlights": [
+            "IA que encontra e pontua leads e escreve a abordagem comercial",
+            "Mapa, proposta comercial em PDF e processamento em segundo plano",
+            "Cobrança por assinatura"
+          ]
+        },
+        "eisenfer": {
+          "name": "Sistema e app de entregas Eisenfer",
+          "description": "Gestão da fábrica de telhas metálicas e isopor da Eisenfer: pedidos, produção, estoque, entregas e auditoria no mesmo fluxo.",
+          "highlights": [
+            "Produção 70% mais rápida depois da implantação",
+            "Calendário de produção com arrastar e soltar, controle de acesso por perfil e modo offline",
+            "App do entregador em React Native com roteiro, foto de comprovação e atualização sem passar pela loja"
+          ]
+        },
+        "fleetAi": {
+          "name": "IA para monitoramento de frotas",
+          "description": "Recursos de IA para uma plataforma de monitoramento de frotas industriais.",
+          "highlights": [
+            "Chat com IA sobre os dados da plataforma, usando MCP",
+            "Relatórios em PDF gerados automaticamente",
+            "Reescrita do painel em Next.js e React Query"
+          ]
+        },
+        "italianWine": {
+          "name": "Italian Wine LP",
+          "description": "Landing page conceito de uma vinícola familiar no Vale dos Vinhedos, feita como estudo de direção de arte e performance.",
+          "highlights": [
+            "Layout editorial com imagem de ponta a ponta e tipografia serifada, longe do formato de template",
+            "Narrativa que vai do terroir ao agendamento da visita"
+          ]
+        },
+        "boticario": {
+          "name": "Portal de Fornecedores do Grupo Boticário",
+          "description": "Canal oficial entre o Grupo Boticário e seus fornecedores e parceiros, integrando plataformas internas do grupo a um CMS externo.",
+          "highlights": [
+            "Três idiomas (PT, EN e ES), com renderização no servidor para SEO",
+            "Conteúdo e documentos de compliance no Prismic, com rotas dinâmicas",
+            "Central com as ferramentas do dia a dia do fornecedor, que antes ficavam espalhadas"
+          ]
+        },
+        "unimed": {
+          "name": "Portal do Unimed Laboratório",
+          "description": "Portal institucional e de serviços do Unimed Laboratório. Fiquei com todo o front-end, incluindo a versão mobile, que não estava no escopo original.",
+          "highlights": [
+            "Catálogo de exames e vacinas com rotas dinâmicas",
+            "Busca de unidades e agendamento de coleta",
+            "Contato por email via Resend e integração com o sistema de resultados da Unimed Curitiba"
+          ]
+        }
+      }
+    },
+    "reposTitle": "No GitHub"
   },
   "contact": {
     "title": "Vamos nos conectar!",
@@ -190,7 +310,7 @@
     "button": "Ver outros canais"
   },
   "footer": {
-    "tagline": "Desenvolvedor fullstack em Curitiba. Aplicações web com Next.js, TypeScript e Node.js.",
+    "tagline": "Engenheiro de software em Curitiba. Aplicações web com Next.js, TypeScript e Node.js.",
     "navHeading": "Navegação",
     "contactHeading": "Contato",
     "socialLabel": "Redes sociais",

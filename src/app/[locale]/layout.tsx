@@ -130,7 +130,7 @@ export default async function LocaleLayout({
               "@type": "Person",
               name: "Maicon Lara",
               url: `${SITE_URL}/`,
-              jobTitle: "Frontend & Fullstack Developer",
+              jobTitle: "Software Engineer",
               sameAs: [
                 "https://github.com/maiconlara",
                 "https://www.linkedin.com/in/maiconlara",

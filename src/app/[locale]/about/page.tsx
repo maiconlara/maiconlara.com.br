@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { AiWorkflow } from "@/components/about/ai-workflow";
 import { Timeline } from "@/components/about/timeline";
 import { CtaBlock } from "@/components/layout/cta-block";
 import { PageHero } from "@/components/layout/page-hero";
@@ -42,7 +43,9 @@ export default async function AboutPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section aria-labelledby="stack-teaser-title" className="pb-20 md:pb-28">
+      <AiWorkflow copy={dict.about.ai} />
+
+      <section aria-labelledby="stack-teaser-title" className="py-20 md:py-28">
         <div className="container">
           <Reveal>
             <div className="surface-dark grid gap-10 rounded-feature bg-page p-8 text-fg md:p-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
