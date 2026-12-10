@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { RiArrowLeftLine } from "@remixicon/react";
 import type { Metadata } from "next";
 
 import { ContactChannels } from "@/components/contact/contact-channels";
+import { PageHero } from "@/components/layout/page-hero";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/config";
 
@@ -25,25 +24,18 @@ export default async function ContactPage({ params }: PageProps) {
   const dict = await getDictionary(locale as Locale);
 
   return (
-    <div className="container pb-16 md:pb-24 pt-10">
-      <div className="mb-10 md:mb-12">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
-        >
-          <RiArrowLeftLine className="w-4 h-4" />
-          {dict.contact.back}
-        </Link>
+    <>
+      <PageHero
+        eyebrow={dict.metadata.pages.contact}
+        title={dict.contact.title}
+        lead={dict.contact.subtitle}
+      />
 
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-          {dict.contact.title}
-        </h1>
-        <p className="text-muted-foreground max-w-2xl leading-relaxed">
-          {dict.contact.subtitle}
-        </p>
-      </div>
-
-      <ContactChannels />
-    </div>
+      <section className="section-md">
+        <div className="container">
+          <ContactChannels copy={dict.contact} />
+        </div>
+      </section>
+    </>
   );
 }

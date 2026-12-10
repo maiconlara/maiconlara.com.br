@@ -51,18 +51,22 @@ export function LanguageSwitcher() {
       <DropdownMenuTrigger
         aria-label={dict.header.language.label}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",
+          "inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-3 font-mono text-tiny font-medium uppercase text-fg transition-ui hover:opacity-60",
           isPending && "opacity-60"
         )}
       >
         <FlagIcon
           country={localeCountryCode[currentLocale] as "BR" | "US" | "ES"}
-          className="h-4 w-6 rounded-sm"
+          className="h-3.5 w-5 rounded-[2px]"
         />
-        <span className="hidden sm:inline">{localeNames[currentLocale]}</span>
-        <RiArrowDownSLine className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">{currentLocale.split("-")[0]}</span>
+        <RiArrowDownSLine className="size-4" aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="min-w-[160px]">
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="min-w-[180px] rounded-card border-line bg-popover p-1.5 shadow-none"
+      >
         {locales.map((loc) => (
           <DropdownMenuItem
             key={loc}
@@ -71,13 +75,13 @@ export function LanguageSwitcher() {
               language: localeNames[loc],
             })}
             className={cn(
-              "gap-2 cursor-pointer",
-              loc === currentLocale && "bg-secondary/60"
+              "cursor-pointer gap-3 rounded-[6px] px-2.5 py-2 text-small",
+              loc === currentLocale && "bg-chip text-chip-ink"
             )}
           >
             <FlagIcon
               country={localeCountryCode[loc] as "BR" | "US" | "ES"}
-              className="h-4 w-6 rounded-sm"
+              className="h-3.5 w-5 rounded-[2px]"
             />
             <span>{localeNames[loc]}</span>
           </DropdownMenuItem>

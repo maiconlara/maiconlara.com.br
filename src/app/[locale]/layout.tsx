@@ -7,6 +7,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/footer";
+import { fontVariables } from "@/lib/fonts";
 import Providers from "../providers";
 import {
   defaultLocale,
@@ -110,8 +112,14 @@ export default async function LocaleLayout({
   const dict = await getDictionary(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className="font-sans antialiased">
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+      <body>
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-brand focus:px-5 focus:py-2 focus:text-small focus:font-medium focus:text-black"
+        >
+          {dict.header.skipLink}
+        </a>
         <Script
           id="schema-person"
           type="application/ld+json"
@@ -133,9 +141,12 @@ export default async function LocaleLayout({
         <Providers>
           <DictionaryProvider dict={dict} locale={locale}>
             <TooltipProvider>
-              <div className="min-h-screen">
+              <div className="flex min-h-dvh flex-col">
                 <Header />
-                <main className="pt-16">{children}</main>
+                <main id="content" className="flex-1 pt-16 md:pt-20">
+                  {children}
+                </main>
+                <Footer dict={dict} locale={locale} />
               </div>
               <Toaster />
               <Sonner />

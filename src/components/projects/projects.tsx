@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { RiExternalLinkLine, RiGithubLine, RiStarLine } from "@remixicon/react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -8,7 +7,15 @@ import {
   OUT_OF_GITHUB_REPOS,
   type FeaturedRepo,
 } from "@/lib/featured-repos";
+import { GITHUB_PROFILE_URL } from "@/lib/site";
 import { useDictionary, interpolate } from "@/i18n/dictionary-context";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Reveal } from "@/components/ui/reveal";
+
+const SKELETON_CARD_COUNT = 4;
+
+const iconLinkClassName =
+  "flex size-10 items-center justify-center rounded-full border border-line-strong/40 text-fg transition-ui hover:border-fg hover:bg-fg hover:text-fg-inverse";
 
 const fetchRepos = async (): Promise<FeaturedRepo[]> => {
   const res = await fetch("/api/github/repos?limit=4");
@@ -16,9 +23,32 @@ const fetchRepos = async (): Promise<FeaturedRepo[]> => {
   return res.json();
 };
 
+function ProjectCardSkeleton() {
+  return (
+    <div className="flex h-full flex-col gap-6 rounded-card bg-subtle p-6 md:p-8" aria-hidden="true">
+      <div className="flex items-start justify-between">
+        <div className="h-3 w-28 animate-pulse rounded-pill bg-page" />
+        <div className="flex gap-2">
+          <div className="size-10 animate-pulse rounded-full bg-page" />
+          <div className="size-10 animate-pulse rounded-full bg-page" />
+        </div>
+      </div>
+      <div className="h-6 w-3/5 animate-pulse rounded-pill bg-page" />
+      <div className="flex flex-col gap-2">
+        <div className="h-3 w-full animate-pulse rounded-pill bg-page" />
+        <div className="h-3 w-4/5 animate-pulse rounded-pill bg-page" />
+      </div>
+      <div className="mt-auto flex gap-2">
+        <div className="h-6 w-20 animate-pulse rounded-pill bg-page" />
+        <div className="h-6 w-14 animate-pulse rounded-pill bg-page" />
+      </div>
+    </div>
+  );
+}
+
 export const Projects = () => {
   const dict = useDictionary();
-  const p = dict.projects;
+  const projectsCopy = dict.projects;
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["github-repos"],
@@ -29,133 +59,105 @@ export const Projects = () => {
   });
 
   const projects = data && [...OUT_OF_GITHUB_REPOS, ...data];
+  const hasLoadFailed = isError || !data || data.length === 0;
 
   return (
-    <>
-      <div className="grid md:grid-cols-2 gap-6">
-        {isLoading ? (
-          Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="relative overflow-hidden rounded-xl bg-card border border-border p-6"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="h-6 w-40 rounded bg-secondary animate-pulse" />
-                <div className="flex gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-secondary animate-pulse" />
-                  <div className="h-8 w-8 rounded-lg bg-secondary animate-pulse" />
-                </div>
-              </div>
-              <div className="space-y-2 mb-4">
-                <div className="h-3 w-full rounded bg-secondary animate-pulse" />
-                <div className="h-3 w-4/5 rounded bg-secondary animate-pulse" />
-              </div>
-              <div className="flex gap-2">
-                <div className="h-5 w-16 rounded-md bg-secondary animate-pulse" />
-                <div className="h-5 w-12 rounded-md bg-secondary animate-pulse" />
-              </div>
-            </div>
-          ))
-        ) : isError || !data || data.length === 0 ? (
-          <p className="md:col-span-2 text-center text-muted-foreground py-12">
-            {p.loadError}
-          </p>
-        ) : (
-          projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative overflow-hidden rounded-xl bg-card border border-border card-hover"
-            >
-              <div className="relative p-6">
-                <div className="flex items-start justify-between mb-4 gap-4">
-                  <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                    {project.name}
-                  </h3>
-                  <div className="flex gap-2 shrink-0">
-                    {project.url && (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors"
-                        aria-label={interpolate(p.viewOnGitHub, {
-                          name: project.name,
-                        })}
-                      >
-                        <RiGithubLine className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.homepage && (
-                      <a
-                        href={project.homepage}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors"
-                        aria-label={interpolate(p.viewLive, {
-                          name: project.name,
-                        })}
-                      >
-                        <RiExternalLinkLine className="w-4 h-4" />
-                      </a>
-                    )}
+    <div className="flex flex-col gap-16 md:gap-20">
+      {isLoading ? (
+        <div className="grid gap-4 md:grid-cols-2" role="status" aria-busy="true">
+          {Array.from({ length: SKELETON_CARD_COUNT }).map((_, index) => (
+            <ProjectCardSkeleton key={index} />
+          ))}
+        </div>
+      ) : hasLoadFailed ? (
+        <p className="rounded-card bg-subtle px-6 py-12 text-center text-fg-muted">
+          {projectsCopy.loadError}
+        </p>
+      ) : (
+        <ul className="grid gap-4 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <li key={project.id}>
+              <Reveal index={index}>
+                <article className="flex h-full flex-col gap-5 rounded-card bg-subtle p-6 md:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="eyebrow pt-3 text-fg-muted">
+                      {project.url ? projectsCopy.publicRepo : projectsCopy.clientWork}
+                    </p>
+                    <div className="flex shrink-0 gap-2">
+                      {project.url ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={iconLinkClassName}
+                          aria-label={interpolate(projectsCopy.viewOnGitHub, {
+                            name: project.name,
+                          })}
+                        >
+                          <RiGithubLine className="size-5" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                      {project.homepage ? (
+                        <a
+                          href={project.homepage}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={iconLinkClassName}
+                          aria-label={interpolate(projectsCopy.viewLive, {
+                            name: project.name,
+                          })}
+                        >
+                          <RiExternalLinkLine className="size-5" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
 
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-2 min-h-[2.5rem]">
-                  {project.description || p.noDescription}
-                </p>
+                  <h3 className="h4">{project.name}</h3>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {project.language && (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-secondary/50 text-xs text-muted-foreground">
+                  <p className="line-clamp-3 text-fg-muted">
+                    {project.description || projectsCopy.noDescription}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+                    {project.language ? (
+                      <span className="inline-flex items-center gap-2 rounded-pill border border-line-strong/30 px-2.5 py-1 text-tiny font-medium text-fg">
+                        <span
+                          aria-hidden="true"
+                          className="size-2 rounded-full"
+                          style={{ backgroundColor: project.languageColor }}
+                        />
+                        {project.language}
+                      </span>
+                    ) : null}
+                    {project.stars > 0 ? (
+                      <span className="inline-flex items-center gap-1 rounded-pill border border-line-strong/30 px-2.5 py-1 font-mono text-tiny tabular-nums text-fg">
+                        <RiStarLine className="size-3.5" aria-hidden="true" />
+                        {project.stars}
+                      </span>
+                    ) : null}
+                    {project.topics.slice(0, 3).map((topic) => (
                       <span
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: project.languageColor }}
-                      />
-                      {project.language}
-                    </span>
-                  )}
-                  {project.stars > 0 && (
-                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-secondary/50 text-xs text-muted-foreground">
-                      <RiStarLine className="w-3 h-3" />
-                      {project.stars}
-                    </span>
-                  )}
-                  {project.topics.slice(0, 3).map((topic) => (
-                    <span
-                      key={topic}
-                      className="px-2 py-1 rounded-md bg-secondary/50 text-xs text-muted-foreground"
-                    >
-                      {topic}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.article>
-          ))
-        )}
-      </div>
+                        key={topic}
+                        className="rounded-pill bg-chip px-2.5 py-1 text-tiny font-medium text-chip-ink"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      )}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="mt-16 text-center"
-      >
-        <p className="text-muted-foreground mb-4">{p.wantMore}</p>
-        <a
-          href="https://github.com/maiconlara"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors"
-        >
-          <RiGithubLine className="w-4 h-4" />
-          {p.viewGitHub}
-        </a>
-      </motion.div>
-    </>
+      <div className="flex flex-col items-start justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
+        <p className="body-md max-w-xl text-fg-muted">{projectsCopy.wantMore}</p>
+        <ButtonLink href={GITHUB_PROFILE_URL} variant="secondary" icon={RiGithubLine}>
+          {projectsCopy.viewGitHub}
+        </ButtonLink>
+      </div>
+    </div>
   );
 };

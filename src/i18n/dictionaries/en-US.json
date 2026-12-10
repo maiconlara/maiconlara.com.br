@@ -21,6 +21,13 @@
       "projects": "Projects",
       "contact": "Contact"
     },
+    "cta": "Let's talk",
+    "logoLabel": "Maicon Lara, home page",
+    "skipLink": "Skip to content",
+    "menu": {
+      "open": "Open menu",
+      "close": "Close menu"
+    },
     "language": {
       "label": "Language",
       "switchTo": "Switch to {language}"
@@ -34,35 +41,32 @@
     }
   },
   "hero": {
-    "greeting": "Hello!",
-    "name": "I'm Maicon",
     "location": "Curitiba, Paraná, Brazil",
     "availability": "Open to opportunities",
     "bioRole": "Mid-Level Fullstack Developer",
     "bioBefore": "",
     "bioMiddle": "with 3+ years of experience, specialized in creating scalable and high-performance applications. I work mainly with",
     "bioAnd": "and",
-    "bioAfter": ", always aiming maintainable code and outstanding user experiences."
+    "bioAfter": ", always aiming maintainable code and outstanding user experiences.",
+    "ctaContact": "Get in touch",
+    "ctaProjects": "See projects"
   },
   "home": {
-    "cards": {
-      "about": {
-        "title": "About",
-        "description": "Take a look into my career."
-      },
-      "projects": {
-        "title": "Projects",
-        "description": "Some of my great works"
-      },
-      "stack": {
-        "title": "Languages & Tools",
-        "description": "Technologies I work with"
-      },
-      "contact": {
-        "title": "Contact",
-        "description": "Lets talk!",
-        "cta": "Get in touch"
-      }
+    "activity": {
+      "eyebrow": "Activity",
+      "title": "What GitHub keeps track of",
+      "lead": "Pulled from my GitHub, refreshed every hour."
+    },
+    "career": {
+      "eyebrow": "Path",
+      "title": "Career and projects",
+      "lead": "Companies I've worked at and projects shipped for clients.",
+      "careerTitle": "Career",
+      "cta": "See the full timeline"
+    },
+    "projects": {
+      "visit": "Visit site",
+      "cta": "See all projects"
     }
   },
   "dashboard": {
@@ -92,9 +96,8 @@
     "contributionUnavailable": "Contribution data unavailable. A GitHub token with {scope} scope is required."
   },
   "about": {
-    "title": "About",
+    "title": "My path so far",
     "subtitle": "A deeper look into my professional and personal journey. Here's a timeline of the major milestones that shaped who I am today as a developer and person.",
-    "back": "Back",
     "viewStack": "View my tech stack",
     "current": "Current",
     "timeline": {
@@ -146,20 +149,20 @@
     }
   },
   "projects": {
-    "title": "Projects",
+    "title": "Recent work",
     "subtitle": "A collection of my recent work. Each project represents a unique challenge and an opportunity to push the boundaries of what's possible on the web.",
-    "back": "Back",
     "loadError": "Could not load projects from GitHub right now.",
     "noDescription": "No description provided.",
     "wantMore": "Want to see more? Check out my GitHub for additional projects.",
     "viewGitHub": "View GitHub Profile",
     "viewOnGitHub": "View {name} on GitHub",
-    "viewLive": "View {name} live site"
+    "viewLive": "View {name} live site",
+    "clientWork": "Client project",
+    "publicRepo": "Public repository"
   },
   "contact": {
     "title": "Let's Connect!",
     "subtitle": "Have a project in mind or just want to chat? I'd love to hear from you. Feel free to reach out through any of the channels below.",
-    "back": "Back",
     "emailNote": "The fastest way to reach me",
     "location": {
       "title": "Location",
@@ -180,7 +183,22 @@
       "days": { "one": "day", "other": "days" }
     }
   },
+  "cta": {
+    "eyebrow": "Contact",
+    "title": "Got a project in mind?",
+    "description": "I reply within 24 hours. Email is the fastest way.",
+    "button": "See other channels"
+  },
+  "footer": {
+    "tagline": "Fullstack developer in Curitiba, Brazil. Web applications with Next.js, TypeScript and Node.js.",
+    "navHeading": "Navigation",
+    "contactHeading": "Contact",
+    "socialLabel": "Social profiles",
+    "rights": "All rights reserved.",
+    "coding": "Coding since 2022"
+  },
   "notFound": {
+    "eyebrow": "Error 404",
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has been moved.",
     "backHome": "Back to Home"

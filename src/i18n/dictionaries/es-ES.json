@@ -21,6 +21,13 @@
       "projects": "Proyectos",
       "contact": "Contacto"
     },
+    "cta": "Hablemos",
+    "logoLabel": "Maicon Lara, página de inicio",
+    "skipLink": "Saltar al contenido",
+    "menu": {
+      "open": "Abrir menú",
+      "close": "Cerrar menú"
+    },
     "language": {
       "label": "Idioma",
       "switchTo": "Cambiar a {language}"
@@ -34,35 +41,32 @@
     }
   },
   "hero": {
-    "greeting": "¡Hola!",
-    "name": "Soy Maicon",
     "location": "Curitiba, Paraná, Brasil",
     "availability": "Abierto a oportunidades",
     "bioRole": "Desarrollador Fullstack Semi-senior",
     "bioBefore": "",
     "bioMiddle": "con más de 3 años de experiencia, especializado en crear aplicaciones escalables y de alto rendimiento. Trabajo principalmente con",
     "bioAnd": "y",
-    "bioAfter": ", siempre buscando código mantenible y experiencias de usuario destacadas."
+    "bioAfter": ", siempre buscando código mantenible y experiencias de usuario destacadas.",
+    "ctaContact": "Contáctame",
+    "ctaProjects": "Ver proyectos"
   },
   "home": {
-    "cards": {
-      "about": {
-        "title": "Sobre mí",
-        "description": "Echa un vistazo a mi carrera."
-      },
-      "projects": {
-        "title": "Proyectos",
-        "description": "Algunos de mis mejores trabajos"
-      },
-      "stack": {
-        "title": "Lenguajes & Herramientas",
-        "description": "Tecnologías con las que trabajo"
-      },
-      "contact": {
-        "title": "Contacto",
-        "description": "¡Hablemos!",
-        "cta": "Ponte en contacto"
-      }
+    "activity": {
+      "eyebrow": "Actividad",
+      "title": "Lo que registra GitHub",
+      "lead": "Datos de mi GitHub, actualizados cada hora."
+    },
+    "career": {
+      "eyebrow": "Trayectoria",
+      "title": "Carrera y proyectos",
+      "lead": "Empresas donde trabajé y proyectos entregados a clientes.",
+      "careerTitle": "Carrera",
+      "cta": "Ver trayectoria completa"
+    },
+    "projects": {
+      "visit": "Ver sitio",
+      "cta": "Ver todos los proyectos"
     }
   },
   "dashboard": {
@@ -92,9 +96,8 @@
     "contributionUnavailable": "Datos de contribución no disponibles. Se requiere un token de GitHub con scope {scope}."
   },
   "about": {
-    "title": "Sobre mí",
+    "title": "Mi trayectoria hasta aquí",
     "subtitle": "Una mirada más profunda a mi trayectoria profesional y personal. Aquí está la línea de tiempo con los principales hitos que han moldeado quien soy hoy como desarrollador y persona.",
-    "back": "Volver",
     "viewStack": "Ver mi stack",
     "current": "Actual",
     "timeline": {
@@ -146,20 +149,20 @@
     }
   },
   "projects": {
-    "title": "Proyectos",
+    "title": "Trabajos recientes",
     "subtitle": "Una colección de mis trabajos recientes. Cada proyecto representa un desafío único y la oportunidad de ir más allá de lo posible en la web.",
-    "back": "Volver",
     "loadError": "No se pudieron cargar los proyectos de GitHub en este momento.",
     "noDescription": "Sin descripción.",
     "wantMore": "¿Quieres ver más? Echa un vistazo a mi GitHub para más proyectos.",
     "viewGitHub": "Ver perfil de GitHub",
     "viewOnGitHub": "Ver {name} en GitHub",
-    "viewLive": "Ver sitio en vivo de {name}"
+    "viewLive": "Ver sitio en vivo de {name}",
+    "clientWork": "Proyecto de cliente",
+    "publicRepo": "Repositorio público"
   },
   "contact": {
     "title": "¡Conectemos!",
     "subtitle": "¿Tienes un proyecto en mente o solo quieres charlar? Me encantaría escucharte. No dudes en contactarme por cualquiera de los canales a continuación.",
-    "back": "Volver",
     "emailNote": "La forma más rápida de contactarme",
     "location": {
       "title": "Ubicación",
@@ -180,7 +183,22 @@
       "days": { "one": "día", "other": "días" }
     }
   },
+  "cta": {
+    "eyebrow": "Contacto",
+    "title": "¿Tienes un proyecto en mente?",
+    "description": "Respondo en menos de 24 horas. El email es la vía más rápida.",
+    "button": "Ver otros canales"
+  },
+  "footer": {
+    "tagline": "Desarrollador fullstack en Curitiba, Brasil. Aplicaciones web con Next.js, TypeScript y Node.js.",
+    "navHeading": "Navegación",
+    "contactHeading": "Contacto",
+    "socialLabel": "Redes sociales",
+    "rights": "Todos los derechos reservados.",
+    "coding": "Programando desde 2022"
+  },
   "notFound": {
+    "eyebrow": "Error 404",
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o ha sido movida.",
     "backHome": "Volver al inicio"

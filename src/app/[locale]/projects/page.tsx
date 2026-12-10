@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { RiArrowLeftLine } from "@remixicon/react";
 import type { Metadata } from "next";
 
+import { CtaBlock } from "@/components/layout/cta-block";
+import { PageHero } from "@/components/layout/page-hero";
 import { Projects } from "@/components/projects/projects";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -25,25 +25,20 @@ export default async function ProjectsPage({ params }: PageProps) {
   const dict = await getDictionary(locale as Locale);
 
   return (
-    <div className="container pb-16 md:pb-24 pt-10">
-      <div className="mb-12">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
-        >
-          <RiArrowLeftLine className="w-4 h-4" />
-          {dict.projects.back}
-        </Link>
+    <>
+      <PageHero
+        eyebrow={dict.metadata.pages.projects}
+        title={dict.projects.title}
+        lead={dict.projects.subtitle}
+      />
 
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">
-          {dict.projects.title}
-        </h1>
-        <p className="text-muted-foreground max-w-2xl">
-          {dict.projects.subtitle}
-        </p>
-      </div>
+      <section className="section-md">
+        <div className="container">
+          <Projects />
+        </div>
+      </section>
 
-      <Projects />
-    </div>
+      <CtaBlock copy={dict.cta} locale={locale as Locale} />
+    </>
   );
 }
