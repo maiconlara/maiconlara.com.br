@@ -87,10 +87,7 @@ export function HeroStage() {
 
         <pre className="flex-1 overflow-hidden bg-subtle px-3 py-3 font-mono text-[11px] leading-[1.6] xl:px-4 xl:py-4 xl:text-tiny xl:leading-[1.7]">
           {lines.map((line, lineIndex) => (
-            <span key={lineIndex} className="flex gap-4">
-              <span className="w-[2ch] shrink-0 select-none text-right text-fg-muted/50">
-                {lineIndex + 1}
-              </span>
+            <span key={lineIndex} className="block">
               <span className="whitespace-pre">
                 {line.map(([kind, text], tokenIndex) => (
                   <span key={tokenIndex} className={tokenStyles[kind]}>

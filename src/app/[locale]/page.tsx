@@ -34,7 +34,6 @@ export default async function HomePage({ params }: PageProps) {
         <div className="container flex flex-col gap-12">
           <SectionHeader
             id="activity-title"
-            index="01"
             eyebrow={home.activity.eyebrow}
             title={home.activity.title}
             lead={home.activity.lead}
@@ -48,7 +47,6 @@ export default async function HomePage({ params }: PageProps) {
         <div className="container flex flex-col gap-12">
           <SectionHeader
             id="career-title"
-            index="02"
             eyebrow={home.career.eyebrow}
             title={home.career.title}
             lead={home.career.lead}

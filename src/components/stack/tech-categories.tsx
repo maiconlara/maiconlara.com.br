@@ -11,17 +11,12 @@ interface TechCategoriesProps {
 export function TechCategories({ copy }: TechCategoriesProps) {
   return (
     <div className="flex flex-col gap-16 md:gap-24">
-      <ol className="border-b border-line">
+      <ul className="border-b border-line">
         {TECH_CATEGORIES.map((category, index) => (
           <li key={category.key} className="border-t border-line">
             <Reveal index={index}>
               <div className="grid gap-5 py-8 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-12 md:py-10">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-small tabular-nums text-link">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="h4">{copy.categories[category.key]}</h2>
-                </div>
+                <h2 className="h4">{copy.categories[category.key]}</h2>
 
                 <ul className="flex flex-wrap content-start gap-2">
                   {category.items.map((techName) => (
@@ -37,7 +32,7 @@ export function TechCategories({ copy }: TechCategoriesProps) {
             </Reveal>
           </li>
         ))}
-      </ol>
+      </ul>
 
       <Reveal>
         <div className="surface-dark flex flex-col gap-6 rounded-feature bg-page p-8 text-fg md:flex-row md:items-center md:gap-10 md:p-12">

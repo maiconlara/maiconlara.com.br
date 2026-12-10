@@ -6,7 +6,6 @@ interface SectionHeaderProps {
   id: string;
   eyebrow: string;
   title: string;
-  index?: string;
   lead?: string;
   cta?: { label: string; href: string };
   layout?: "stacked" | "split";
@@ -16,7 +15,6 @@ export function SectionHeader({
   id,
   eyebrow,
   title,
-  index,
   lead,
   cta,
   layout = "stacked",
@@ -29,7 +27,7 @@ export function SectionHeader({
       )}
     >
       <div className="flex flex-col gap-4">
-        <Eyebrow index={index}>{eyebrow}</Eyebrow>
+        <Eyebrow>{eyebrow}</Eyebrow>
         <h2 id={id} className="h2 max-w-2xl">
           {title}
         </h2>
