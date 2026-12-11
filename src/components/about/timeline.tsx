@@ -5,6 +5,7 @@ import nodeTecnologia from "@/assets/node_tecnologia.png";
 import analitica from "@/assets/analitica.png";
 import belogic from "@/assets/belogic.png";
 import ufpr from "@/assets/ufpr.png";
+import adamRobo from "@/assets/adam_robo.png";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
@@ -15,28 +16,13 @@ interface TimelineEntry {
   period: string;
   description: string;
   highlights?: string[];
-  logo?: StaticImageData;
+  logo: StaticImageData;
   hasFullBleedLogo?: boolean;
   isCurrent?: boolean;
 }
 
 interface TimelineProps {
   copy: Dictionary["about"];
-}
-
-/**
- * Builds the two-letter monogram shown when an entry has no logo.
- *
- * @param name - Company or institution name, e.g. "Adam Robo".
- * @returns The first letter of the first two words, uppercased, e.g. "AR".
- */
-function getNameInitials(name: string): string {
-  return name
-    .split(" ")
-    .slice(0, 2)
-    .map((word) => word.charAt(0))
-    .join("")
-    .toUpperCase();
 }
 
 export function Timeline({ copy }: TimelineProps) {
@@ -49,7 +35,7 @@ export function Timeline({ copy }: TimelineProps) {
     { title: "Belogic", ...timelineCopy.belogicMid, logo: belogic },
     { ...timelineCopy.ufpr, logo: ufpr },
     { title: "Belogic", ...timelineCopy.belogicJunior, logo: belogic },
-    { ...timelineCopy.adamRobo },
+    { ...timelineCopy.adamRobo, logo: adamRobo },
   ];
 
   return (
@@ -70,25 +56,16 @@ export function Timeline({ copy }: TimelineProps) {
               </div>
 
               <div className="flex gap-5">
-                {entry.logo ? (
-                  <Image
-                    src={entry.logo}
-                    alt=""
-                    width={56}
-                    height={56}
-                    className={cn(
-                      "size-12 shrink-0 rounded-card border border-line md:size-14",
-                      entry.hasFullBleedLogo ? "object-cover" : "bg-white object-contain p-1",
-                    )}
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="flex size-12 shrink-0 items-center justify-center rounded-card border border-line bg-subtle font-display text-small font-semibold text-fg md:size-14"
-                  >
-                    {getNameInitials(entry.title)}
-                  </span>
-                )}
+                <Image
+                  src={entry.logo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className={cn(
+                    "size-12 shrink-0 rounded-card border border-line md:size-14",
+                    entry.hasFullBleedLogo ? "object-cover" : "bg-white object-contain p-1",
+                  )}
+                />
                 <div className="flex flex-col gap-2">
                   <h3 className="h4">{entry.title}</h3>
                   <p className="font-medium text-fg">{entry.role}</p>
