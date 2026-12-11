@@ -58,6 +58,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|favicon.svg|favicon-96x96.png|apple-touch-icon.png|og-image.webp|placeholder.svg|robots.txt|sitemap.xml|site.webmanifest|web-app-manifest-192x192.png|web-app-manifest-512x512.png).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|favicon.svg|favicon-96x96.png|apple-touch-icon.png|og/|placeholder.svg|robots.txt|sitemap.xml|site.webmanifest|web-app-manifest-192x192.png|web-app-manifest-512x512.png).*)",
   ],
 };

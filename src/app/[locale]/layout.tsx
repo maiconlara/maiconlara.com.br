@@ -43,6 +43,7 @@ export async function generateMetadata({
   const m = dict.metadata;
 
   const localizedUrl = `${SITE_URL}/${locale}`;
+  const shareImagePath = `/og/${locale}.jpg`;
   const languageAlternates = Object.fromEntries(
     locales.map((l) => [l, `${SITE_URL}/${l}`])
   );
@@ -70,9 +71,10 @@ export async function generateMetadata({
       siteName: m.siteName,
       images: [
         {
-          url: "/og-image.webp",
+          url: shareImagePath,
           width: 1200,
           height: 630,
+          type: "image/jpeg",
           alt: m.ogAlt,
         },
       ],
@@ -88,7 +90,7 @@ export async function generateMetadata({
       site: "@MaiconLara",
       title: m.defaultTitle,
       description: m.shortDescription,
-      images: ["/og-image.webp"],
+      images: [shareImagePath],
     },
     icons: {
       icon: [
